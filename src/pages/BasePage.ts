@@ -1,0 +1,14 @@
+import { expect, type Page } from '@playwright/test';
+
+export class BasePage {
+  constructor(protected readonly page: Page) {}
+
+  async goto(path = '/'): Promise<void> {
+    await this.page.goto(path);
+    await this.page.waitForLoadState('domcontentloaded');
+  }
+
+  async expectTitleContains(text: string | RegExp): Promise<void> {
+    await expect(this.page).toHaveTitle(text);
+  }
+}
